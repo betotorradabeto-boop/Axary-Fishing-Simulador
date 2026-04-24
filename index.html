@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pesca</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  color: white;
+
+  background: linear-gradient(to bottom, #003366, #006994, #00aaff);
+  height: 100vh;
+}
+
+h1 {
+  margin-top: 20px;
+}
+
+#barra {
+  width: 300px;
+  height: 20px;
+  background: rgba(255,255,255,0.2);
+  margin: 40px auto;
+  position: relative;
+  border-radius: 10px;
+}
+
+#zona {
+  width: 60px;
+  height: 100%;
+  background: red;
+  position: absolute;
+  left: 120px;
+  border-radius: 10px;
+}
+
+#cursor {
+  width: 20px;
+  height: 100%;
+  background: lime;
+  position: absolute;
+  left: 0;
+  border-radius: 10px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #00c3ff;
+  color: black;
+  cursor: pointer;
+}
+
+#resultado {
+  margin-top: 20px;
+  font-size: 22px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎣 Pesca Simples</h1>
+
+<div id="barra">
+  <div id="zona"></div>
+  <div id="cursor"></div>
+</div>
+
+<button onclick="pescar()">PESCAR</button>
+
+<div id="resultado">...</div>
+
+<script>
+let pos = 0;
+let dir = 1;
+
+setInterval(() => {
+  pos += dir * 4;
+
+  if (pos <= 0 || pos >= 280) dir *= -1;
+
+  document.getElementById("cursor").style.left = pos + "px";
+}, 30);
+
+function pescar() {
+  let zona = 120;
+  let diff = Math.abs(pos - zona);
+
+  let peixe = "";
+
+  if (diff < 10) peixe = "🦈 Tubarão Lendário";
+  else if (diff < 25) peixe = "🐡 Peixe Raro";
+  else if (diff < 50) peixe = "🐟 Peixe Comum";
+  else peixe = "🪨 Lixo";
+
+  document.getElementById("resultado").innerText = peixe;
+}
+</script>
+
+</body>
+</html>
